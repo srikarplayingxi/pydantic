@@ -53,6 +53,11 @@ jobs:
           python-version: ${{ matrix.python-version }}
           enable-cache: true # zizmor: ignore[cache-poisoning] -- Job does not produce release artifacts and does not have sensitive permissions
 
+      - name: Cache rust
+        uses: Swatinem/rust-cache@v2.9.3
+        with:
+          workspaces: pydantic-core
+
       - name: Install dependencies
         run: uv sync --all-packages --group testing-extra --all-extras
 
